@@ -103,7 +103,7 @@ https://github.com/waiei/note/tree/master/lua/sphere
 ここに画像を用意しているのでこれを使ってスイカを作ってみます。<br>
 https://github.com/waiei/note/blob/master/lua/sphere/suika.png
 
-まずは普通に描画して斜め上からの視点で描画します。
+まずは普通に作成して斜め上からの視点で描画します。
 
 ```LUA
 LoadActor('model sphere', 'ID', {
