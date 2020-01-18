@@ -51,3 +51,35 @@ LoadActor('model sphere', 'ID', {
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_02.png)
 
 はいキレイ！
+
+***
+
+次にテクスチャの設定。
+
+パラメータのTexture['File']に画像ファイルパスを指定すればいいわけですが、どういうわけか相対パスを設定しても反映されないのでStepManiaのディレクトリからのパスになります。全然汎用性ないですね。
+
+例えば楽曲内で使用する場合は`GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png'`、<br>
+テーマ内で使用する場合は`THEME:PathG('', 'mirror.png')`といった感じで指定してあげるといい感じになります。
+
+なお、テクスチャ画像のサイズですが、縦・横いずれも2の累乗のサイズにすると綺麗に表示されます。<br>
+4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048<br>
+ただし、StepManiaのデフォルト設定では2048を超えると自動的に調整されるのでぼやけます。そんなデカい画像使うなって話ですけどね。
+
+次に、UV座標の設定です。テクスチャのどの部分を使うかの設定ですね。
+
+画像ファイルの左を0、右を1、上を0、下を1として、どの範囲を使うか左、上、右、下の順で設定します。<br>
+デフォルト（`{}`だけ指定した場合）は`{0, 0, 1, 1}`となります。
+
+```LUA
+LoadActor('model sphere', 'ID', {
+    Resolution = 20,    -- 解像度
+    Texture = {
+        File = GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png',
+        Uv = {0.5, 0.8, 0.6, 1.0}
+    }
+})
+```
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_03.png)
+※画像の黄色い枠の部分が使用される
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_04.png)
