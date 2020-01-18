@@ -11,7 +11,7 @@
 * 'model sphere'をLoadActorで呼び出します。
 * 第2引数は識別用IDです。数値でも文字列でも構いません。
 * 第3引数は大きさや解像度、テクスチャを設定します。
-  * よく見るとTextureが必須でした。全然汎用性ないですね。
+  * よく見るとTextureの指定が必須でした。全然汎用性ないですね。
 ```LUA
 LoadActor('model sphere', 'ID', {Texture = {File = GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png',Uv = {}}})
 ```
