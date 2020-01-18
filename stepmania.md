@@ -91,5 +91,6 @@ LoadActor('model sphere', 'ID', {
 修正したんでこっちのmodel ringを使用してください。<br>
 https://github.com/waiei/note/tree/master/lua/sphere
 
-はい、バッチリ。
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_05.png)
+
+はい、バッチリ。
