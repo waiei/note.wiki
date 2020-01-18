@@ -10,7 +10,7 @@
 
 使い方
 * 必要なのはmodel sphere.luaとmodel lid.lua、model ring.luaの3ファイルです。
-* 'model sphere'をLoadActorで呼び出します。
+* model sphereをLoadActorで呼び出します。
 * 第2引数は識別用IDです。数値でも文字列でも構いません。
 * 第3引数は大きさや解像度、テクスチャを設定します。
   * よく見るとTextureの指定が必須でした。全然汎用性ないですね。
@@ -87,3 +87,9 @@ LoadActor('model sphere', 'ID', {
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_04.png)
 
 あれ…Xの切り取りおかしいような…（バグです）
+
+修正したんでこっちのmodel ringを使用してください。<br>
+https://github.com/waiei/note/tree/master/lua/sphere
+
+はい、バッチリ。
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_05.png)
