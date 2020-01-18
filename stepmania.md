@@ -169,7 +169,7 @@ LoadActor('model sphere', 'ID', {
 
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_05.png)
 
-回転させてみるとした側もテクスチャが貼られていることがわかります。
+回転させてみると下側もテクスチャが貼られていることがわかります。
 
 ```LUA
 LoadActor('model sphere', 'ID', {
