@@ -4,7 +4,9 @@
 
 もともとは球体を作るサンプルの一発ネタとしてミラーボールを描画してたのでそれなりに汎用性はあります。
 
-事前準備：某パケに収録されているOOO-をゲットしよう。
+事前準備：<br>
+* 某パケに収録されているOOO-をゲットしよう。<br>
+* [あるいはここ](https://github.com/waiei/note/tree/master/lua/sphere)
 
 使い方
 * 必要なのはmodel sphere.luaとmodel lid.lua、model ring.luaの3ファイルです。
