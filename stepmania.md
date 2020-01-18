@@ -10,6 +10,7 @@
 
 使い方
 * 必要なのはmodel sphere.luaとmodel lid.lua、model ring.luaの3ファイルです。
+  * あ、貼り付けるテクスチャとしてmirror.pngも必要です。
 * model sphereをLoadActorで呼び出します。
 * 第2引数は識別用IDです。数値でも文字列でも構いません。
 * 第3引数は大きさや解像度、テクスチャを設定します。
@@ -22,8 +23,8 @@ LoadActor('model sphere', 'ID', {Texture = {File = GAMESTATE:GetCurrentSong():Ge
 LoadActor('model sphere', 'ID', {
     Texture = {
         File = GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png',
-        Uv = {}
-    }
+        Uv = {},
+    },
 })
 ```
 はい、見やすい。
@@ -46,8 +47,8 @@ LoadActor('model sphere', 'ID', {
     Resolution = 20,    -- 解像度
     Texture = {
         File = GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png',
-        Uv = {}
-    }
+        Uv = {},
+    },
 })
 ```
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_02.png)
@@ -77,8 +78,8 @@ LoadActor('model sphere', 'ID', {
     Resolution = 20,
     Texture = {
         File = GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png',
-        Uv = {0.5, 0.8, 0.6, 1.0}    -- UV座標（左、上、右、下）
-    }
+        Uv = {0.5, 0.8, 0.6, 1.0},    -- UV座標（左、上、右、下）
+    },
 })
 ```
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_03.png)
@@ -94,3 +95,102 @@ https://github.com/waiei/note/tree/master/lua/sphere
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_05.png)
 
 はい、バッチリ。
+
+***
+
+## スイカの描画
+
+ここに画像を用意しているのでこれを使ってスイカを作ってみます。<br>
+https://github.com/waiei/note/blob/master/lua/sphere/suika.png
+
+まずは普通に描画して斜め上からの視点で描画します。
+
+```LUA
+LoadActor('model sphere', 'ID', {
+    Resolution = 20,
+    Texture = {
+        File = GAMESTATE:GetCurrentSong():GetSongDir()..'suika.png',
+        Uv = {0, 0, 1, 0.5},    -- 外側のテクスチャは縦半分なので下の値は0.5にする
+    },
+})..{
+    InitCommand = cmd(rotationx,30),    -- 普通のLoadActor感覚でコマンドが書ける
+}
+```
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_01.png)
+
+はい、スイカですね。
+
+せっかくなのでカットして中身が見えるようにしたいです。<br>
+パラメーターにSliceを設定することで球体を縦にカットすることができます。<br>
+上を0、下を1として上下どこでカットするか設定します。
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_02.png)
+
+もちろん、`{0, 1}`の場合はカットしていない状態と同じです。
+
+```LUA
+LoadActor('model sphere', 'ID', {
+    Resolution = 20,
+    Texture = {
+        File = GAMESTATE:GetCurrentSong():GetSongDir()..'suika.png',
+        Uv = {0, 0, 1, 0.5},
+    },
+    Slice = {0.3, 0.9},    -- 上から0.3～0.9の部分を残してカット
+})..{
+    InitCommand = cmd(rotationx,30),
+}
+```
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_03.png)
+
+ちょっとわかりにくいですが、中身は空洞になっていてぽっかりと穴が開いた感じになっています。<br>
+なので上下にテクスチャを貼って、中身が詰まっているように見せます。
+
+テクスチャは、左上から右下の座標を設定すると、丸く切り取られて貼り付けられます。
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_04.png)
+
+つまり、上の画像の青い円の外側は無視されます。
+
+```LUA
+LoadActor('model sphere', 'ID', {
+    Resolution = 20,
+    Texture = {
+        File = GAMESTATE:GetCurrentSong():GetSongDir()..'suika.png',
+        Uv = {0, 0, 1, 0.5},
+        TopUv = {0, 0.5, 0.5, 1},    -- 上側のテクスチャ座標
+        BottomUv = {0.5, 0.5, 1, 1},    -- 下側のテクスチャ座標
+    },
+    Slice = {0.3, 0.9},
+})..{
+    InitCommand = cmd(rotationx,30),
+}
+```
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_05.png)
+
+回転させてみるとした側もテクスチャが貼られていることがわかります。
+
+```LUA
+LoadActor('model sphere', 'ID', {
+    Resolution = 20,
+    Texture = {
+        File = GAMESTATE:GetCurrentSong():GetSongDir()..'suika.png',
+        Uv = {0, 0, 1, 0.5},
+        TopUv = {0, 0.5, 0.5, 1},
+        BottomUv = {0.5, 0.5, 1, 1},
+    },
+    Slice = {0.3, 0.9},
+})..{
+    InitCommand = cmd(spin;effectmagnitude,50,0,0),    -- 縦回転
+}
+```
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_06.png)
+
+残念ながら1/6カットみたいなことは出来ないです。<br>
+あくまで球体の範囲なので。
+
+![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_michelle.png)
+
+うまいこと頑張れば[某ゲーム](https://bang-dream.bushimo.jp/)のマスコット的キャラクターも作ることができます！
