@@ -188,7 +188,7 @@ LoadActor('model sphere', 'ID', {
 
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_06.png)
 
-残念ながら1/6カットみたいなことは出来ないです。<br>
+残念ながら食べる時によく見る1/6カットみたいなことは出来ないです。<br>
 あくまで球体の範囲なので。
 
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_michelle.png)
