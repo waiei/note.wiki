@@ -85,3 +85,5 @@ LoadActor('model sphere', 'ID', {
 ※画像の黄色い枠の部分が使用される
 
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_mirror_04.png)
+
+あれ…Xの切り取りおかしいような…（バグです）
