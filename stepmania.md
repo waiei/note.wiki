@@ -72,10 +72,10 @@ LoadActor('model sphere', 'ID', {
 
 ```LUA
 LoadActor('model sphere', 'ID', {
-    Resolution = 20,    -- 解像度
+    Resolution = 20,
     Texture = {
         File = GAMESTATE:GetCurrentSong():GetSongDir()..'mirror.png',
-        Uv = {0.5, 0.8, 0.6, 1.0}
+        Uv = {0.5, 0.8, 0.6, 1.0}    -- UV座標（左、上、右、下）
     }
 })
 ```
