@@ -121,7 +121,7 @@ LoadActor('model sphere', 'ID', {
 はい、スイカですね。
 
 せっかくなのでカットして中身が見えるようにしたいです。<br>
-パラメーターにSliceを設定することで球体を縦にカットすることができます。<br>
+パラメーターにSliceを設定することで高さを指定して球体をカットすることができます。<br>
 上を0、下を1として上下どこでカットするか設定します。
 
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_suika_02.png)
