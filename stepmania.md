@@ -1,6 +1,8 @@
 # StepManiaネタ
 
-## ミラーボールの描画
+## 球体描画（model sphere.lua）
+
+### ミラーボールの描画
 
 もともとは球体を作るサンプルの一発ネタとしてミラーボールを描画してたのでそれなりに汎用性はあります。
 
@@ -98,7 +100,7 @@ https://github.com/waiei/note/tree/master/lua/sphere
 
 ***
 
-## スイカの描画
+### スイカの描画
 
 ここに画像を用意しているのでこれを使ってスイカを作ってみます。<br>
 https://github.com/waiei/note/blob/master/lua/sphere/suika.png
@@ -193,4 +195,11 @@ LoadActor('model sphere', 'ID', {
 
 ![](https://raw.githubusercontent.com/waiei/note/master/img/stepmania_michelle.png)
 
-うまいこと頑張れば[某ゲーム](https://bang-dream.bushimo.jp/)のマスコット的キャラクターも作ることができます！
+頑張れば[某ゲーム](https://bang-dream.bushimo.jp/)のマスコット的キャラクターも作ることができます！
+
+***
+
+### Q&amp;A
+* 半透明なテクスチャ画像を使うと前後関係がうまくいきません、ていうか透過処理されてません
+  * 3Dの半透明処理ムズイねん…
+  * zbuffer使ってる弊害なので良い感じに修正できたらプルリク送ってくれてもいいのよ。
